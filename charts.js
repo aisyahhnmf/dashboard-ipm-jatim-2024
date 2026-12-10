@@ -271,7 +271,7 @@ function renderAllCitiesBarChart(filteredData) {
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { min: 0.55, max: 0.85, grid: { color: "#f1f5f9" } },
+        x: { min: 0, max: 0.85, grid: { color: "#f1f5f9" } },
         y: { ticks: { font: { size: 11 } }, grid: { display: false } }
       },
       plugins: {
