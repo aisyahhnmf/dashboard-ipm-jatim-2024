@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard IPM Jawa Timur 2024 — Evaluasi & Analisis Inferensia</title>
+  <!-- Multi-Font: Plus Jakarta Sans (Heading), Inter (Body), JetBrains Mono (Angka/Statistik) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Filter Global -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="badge-tag">UAS PRESENTASI DATA & STORYTELLING • 2026</span>
+        <h1>Indeks Pembangunan Manusia (IPM) Jawa Timur 2024</h1>
+        <p class="subtitle">Evaluasi Kesenjangan Wilayah (Kota vs Kabupaten) & Faktor Determinan Berbasis Analisis Inferensia (N = 38)</p>
+      </div>
+      <div class="header-actions">
+        <div class="filter-pill">
+          <label for="globalJenisFilter">Filter Wilayah:</label>
+          <select id="globalJenisFilter">
+            <option value="ALL">Semua Wilayah (38)</option>
+            <option value="Kota">Kota (9)</option>
+            <option value="Kabupaten">Kabupaten (29)</option>
+          </select>
+        </div>
+        <div class="filter-pill">
+          <label for="globalClusterFilter">Cluster:</label>
+          <select id="globalClusterFilter">
+            <option value="ALL">Semua Cluster</option>
+            <option value="2">Cluster 2 — Tinggi (10)</option>
+            <option value="3">Cluster 3 — Menengah (16)</option>
+            <option value="1">Cluster 1 — Rendah (12)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Multi-Halaman -->
+    <nav class="container nav-tabs" aria-label="Navigasi Halaman Dashboard">
+      <button type="button" class="tab-btn active" data-tab="tab-overview">1. Ringkasan Eksekutif & Disparitas</button>
+      <button type="button" class="tab-btn" data-tab="tab-inferensia">2. Bukti Statistik Inferensia</button>
+      <button type="button" class="tab-btn" data-tab="tab-eksplorasi">3. Peringkat & Tabel 38 Kab/Kota</button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== HALAMAN 1: RINGKASAN EKSEKUTIF ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- Pesan Utama Storytelling -->
+      <div class="story-callout hover-card">
+        <div class="story-icon">💡</div>
+        <div>
+          <h2>Pesan Utama Data (Key Takeaway)</h2>
+          <p>
+            Rata-rata IPM Jawa Timur mencapai <strong>0,719</strong> (CI 95%: 0,702–0,735), namun terdapat jurang pemisah signifikan antara <strong>Kota (rerata 0,781)</strong> dan <strong>Kabupaten (rerata 0,699)</strong>. <strong>Indeks Pendidikan</strong> terbukti menjadi pengungkit terkuat capaian IPM (<span class="mono">r = 0,977</span>), sekaligus dimensi dengan ketimpangan tertinggi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kartu KPI -->
+      <div class="kpi-grid">
+        <article class="kpi-card hover-card">
+          <span class="kpi-label">Rerata IPM (Terfilter)</span>
+          <div class="kpi-value mono" id="kpiMean">0,719</div>
+          <span class="kpi-meta" id="kpiCi">CI 95% Jatim: 0,702 – 0,735</span>
+        </article>
+        <article class="kpi-card hover-card accent-emerald">
+          <span class="kpi-label">IPM Tertinggi</span>
+          <div class="kpi-value mono" id="kpiMax">0,822</div>
+          <span class="kpi-meta" id="kpiMaxName">KOTA SURABAYA (Sangat Tinggi)</span>
+        </article>
+        <article class="kpi-card hover-card accent-rose">
+          <span class="kpi-label">IPM Terendah</span>
+          <div class="kpi-value mono" id="kpiMin">0,629</div>
+          <span class="kpi-meta" id="kpiMinName">SAMPANG (Sedang)</span>
+        </article>
+        <article class="kpi-card hover-card accent-indigo">
+          <span class="kpi-label">Rentang Disparitas (Gap)</span>
+          <div class="kpi-value mono" id="kpiGap">0,193</div>
+          <span class="kpi-meta" id="kpiCount">Menampilkan 38 dari 38 Wilayah</span>
+        </article>
+      </div>
+
+      <!-- Baris Visual 1 -->
+      <div class="grid-2-col">
+        <article class="chart-card hover-card">
+          <div class="chart-header">
+            <div>
+              <h3>Distribusi Wilayah Menurut Cluster & Jenis Wilayah</h3>
+              <p class="chart-desc">Menggantikan Donut Chart lama agar perbandingan proporsi antar-cluster akurat</p>
+            </div>
+            <span class="pill-info">ANOVA p &lt; 0,001</span>
+          </div>
+          <div id="clusterBarChart" class="native-chart"></div>
+        </article>
+
+        <article class="chart-card hover-card">
+          <div class="chart-header">
+            <div>
+              <h3>Profil Rerata Tiga Dimensi: Kota vs Kabupaten</h3>
+              <p class="chart-desc">Batang biru = Kota, batang kuning = Kabupaten (Pendidikan memiliki selisih terbesar)</p>
+            </div>
+            <span class="pill-info">Welch's t = 6,70</span>
+          </div>
+          <div id="dimensiCompareChart" class="native-chart"></div>
+        </article>
+      </div>
+
+      <!-- Baris Visual 2 -->
+      <article class="chart-card hover-card mt-20">
+        <div class="chart-header">
+          <div>
+            <h3>Korelasi Dimensi Pembentuk terhadap Skor IPM (38 Kabupaten/Kota)</h3>
+            <p class="chart-desc">Pilih dimensi untuk melihat pola hubungan linier dan arahkan kursor ke titik wilayah</p>
+          </div>
+          <div class="dim-switcher" role="group" aria-label="Pilih Dimensi Scatter">
+            <button type="button" class="dim-btn active" data-dim="Pendidikan">Pendidikan (r = 0,977)</button>
+            <button type="button" class="dim-btn" data-dim="Ekonomi">Ekonomi (r = 0,926)</button>
+            <button type="button" class="dim-btn" data-dim="Kesehatan">Kesehatan (r = 0,729)</button>
+          </div>
+        </div>
+        <div id="scatterDimChart" class="scatter-canvas-wrap"></div>
+        <p id="scatterTooltipInfo" class="scatter-tooltip mono">Arahkan kursor ke titik wilayah untuk melihat detail nilai dimensi dan skor IPM.</p>
+      </article>
+    </section>
+
+    <!-- ==================== HALAMAN 2: BUKTI STATISTIK INFERENSIA ==================== -->
+    <section id="tab-inferensia" class="tab-panel">
+      <div class="section-intro">
+        <h2>Ringkasan Pengujian Hipotesis & Validasi Statistik</h2>
+        <p>Seluruh klaim pada dashboard divalidasi melalui pengujian parametrik dan non-parametrik pada tingkat signifikansi α = 0,05.</p>
+      </div>
+
+      <!-- Kartu Hasil Uji Inferensia -->
+      <div class="inference-grid">
+        <article class="inf-card hover-card">
+          <div class="inf-badge">1. Estimasi & Uji Normalitas</div>
+          <h3>Selang Kepercayaan 95% Rerata IPM</h3>
+          <div class="inf-stat mono">0,7021 – 0,7349</div>
+          <p>Uji Shapiro-Wilk menunjukkan variabel <strong>IPM</strong> (<span class="mono">p = 0,337</span>) dan <strong>Ekonomi</strong> (<span class="mono">p = 0,112</span>) berdistribusi normal, sedangkan Kesehatan (<span class="mono">p = 0,002</span>) dan Pendidikan (<span class="mono">p = 0,043</span>) tidak normal sehingga dilengkapi uji non-parametrik.</p>
+        </article>
+
+        <article class="inf-card hover-card">
+          <div class="inf-badge">2. Uji Beda Kota vs Kabupaten</div>
+          <h3>Welch's t-Test & Mann-Whitney U</h3>
+          <div class="inf-stat mono">t = 6,702 | p = 5,27e-06</div>
+          <p>Varians homogen (Levene <span class="mono">p = 0,554</span>). Terdapat perbedaan signifikan antara IPM Kota (<span class="mono">mean = 0,781</span>) dan Kabupaten (<span class="mono">mean = 0,699</span>). Dikonfirmasi oleh uji Mann-Whitney (<span class="mono">U = 250, p = 4,39e-05</span>).</p>
+        </article>
+
+        <article class="inf-card hover-card">
+          <div class="inf-badge">3. Uji Beda Antar-Cluster</div>
+          <h3>One-Way ANOVA & Tukey HSD</h3>
+          <div class="inf-stat mono">F = 114,02 | p = 4,69e-16</div>
+          <p>Ketiga cluster berbeda signifikan secara keseluruhan (Kruskal-Wallis <span class="mono">H = 32,42, p &lt; 0,001</span>). Uji lanjut <strong>Tukey HSD</strong> membuktikan setiap pasangan cluster (1 vs 2, 1 vs 3, 2 vs 3) memiliki selisih rerata signifikan (<span class="mono">p-adj &lt; 0,001</span>).</p>
+        </article>
+      </div>
+
+      <!-- Visual & Tabel Tukey HSD -->
+      <div class="grid-2-col mt-20">
+        <article class="chart-card hover-card">
+          <div class="chart-header">
+            <div>
+              <h3>Perbandingan Kekuatan Korelasi Dimensi vs IPM</h3>
+              <p class="chart-desc">Koefisien korelasi Pearson (r) dan Spearman (ρ) — seluruhnya signifikan (p &lt; 0,001)</p>
+            </div>
+          </div>
+          <div id="correlationBarChart" class="native-chart"></div>
+        </article>
+
+        <article class="chart-card hover-card">
+          <div class="chart-header">
+            <div>
+              <h3>Selisih Rerata Antar-Cluster (Post-Hoc Tukey HSD)</h3>
+              <p class="chart-desc">Rentang perbedaan IPM beserta interval kepercayaan 95% (FWER = 0,05)</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pasangan Cluster</th>
+                  <th>Selisih Rerata</th>
+                  <th>CI 95% (Lower – Upper)</th>
+                  <th>p-adj</th>
+                  <th>Keputusan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cluster 2 (Tinggi)</strong> vs <strong>Cluster 1 (Rendah)</strong></td>
+                  <td class="mono">+0,1210</td>
+                  <td class="mono">0,1013 – 0,1406</td>
+                  <td class="mono">&lt; 0,001</td>
+                  <td><span class="status-pill high">Signifikan</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cluster 2 (Tinggi)</strong> vs <strong>Cluster 3 (Menengah)</strong></td>
+                  <td class="mono">+0,0700</td>
+                  <td class="mono">0,0515 – 0,0884</td>
+                  <td class="mono">&lt; 0,001</td>
+                  <td><span class="status-pill high">Signifikan</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cluster 3 (Menengah)</strong> vs <strong>Cluster 1 (Rendah)</strong></td>
+                  <td class="mono">+0,0510</td>
+                  <td class="mono">0,0335 – 0,0685</td>
+                  <td class="mono">&lt; 0,001</td>
+                  <td><span class="status-pill high">Signifikan</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rekomendasi-box">
+            <h4>Rekomendasi Kebijakan Berbasis Data:</h4>
+            <p>Intervensi percepatan IPM di 12 Kabupaten <strong>Cluster 1 (Rendah)</strong>—khususnya wilayah Madura (Sampang, Bangkalan, Pamekasan, Sumenep) dan Tapal Kuda (Bondowoso, Probolinggo, Lumajang)—harus memprioritaskan <strong>akselerasi Indeks Pendidikan</strong> karena elastisitas korelasinya paling tinggi (<span class="mono">r = 0,977</span>).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: PERINGKAT & TABEL 38 WILAYAH ==================== -->
+    <section id="tab-eksplorasi" class="tab-panel">
+      <article class="chart-card hover-card">
+        <div class="chart-header">
+          <div>
+            <h3>Peringkat Lengkap IPM & Tiga Dimensi Pembentuk (38 Kabupaten/Kota)</h3>
+            <p class="chart-desc">Urutan dari IPM tertinggi ke terendah — arahkan kursor ke batang grafik untuk detail angka</p>
+          </div>
+          <div style="display:flex; gap:12px; font-size:12px; font-weight:600; color:#475569; flex-wrap:wrap;">
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#059669;margin-right:5px;"></i>Cluster 2 (Tinggi)</span>
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2563eb;margin-right:5px;"></i>Cluster 3 (Menengah)</span>
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e11d48;margin-right:5px;"></i>Cluster 1 (Rendah)</span>
+          </div>
+        </div>
+        <div style="position:relative; width:100%; height:840px;">
+          <canvas id="allCitiesBarChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card hover-card mt-20">
+        <div class="chart-header">
+          <div>
+            <h3>Tabel Data Terstruktur Kabupaten/Kota Jawa Timur 2024</h3>
+            <p class="chart-desc">Menampilkan seluruh label kolom tanpa terpotong dengan fitur pencarian & pengurutan</p>
+          </div>
+          <div class="search-sort-group">
+            <input type="text" id="searchWilayah" placeholder="Cari nama kota/kabupaten..." aria-label="Cari wilayah" />
+            <select id="sortTableSelect" aria-label="Urutkan tabel">
+              <option value="ipm-desc">Urutkan: IPM Tertinggi</option>
+              <option value="ipm-asc">Urutkan: IPM Terendah</option>
+              <option value="pend-desc">Urutkan: Pendidikan Tertinggi</option>
+              <option value="eko-desc">Urutkan: Ekonomi Tertinggi</option>
+              <option value="kes-desc">Urutkan: Kesehatan Tertinggi</option>
+              <option value="name-asc">Urutkan: Nama (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="wilayahTable">
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Kabupaten / Kota</th>
+                <th>Jenis</th>
+                <th>Indeks Kesehatan</th>
+                <th>Indeks Pendidikan</th>
+                <th>Indeks Ekonomi</th>
+                <th>Skor IPM</th>
+                <th>Kategori BPS</th>
+                <th>Cluster</th>
+              </tr>
+            </thead>
+            <tbody id="wilayahTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Sumber Data: BPS Jawa Timur 2024 (Data Bersih N = 38 Wilayah) • Analisis Inferensia: Python (SciPy & Statsmodels)</span>
+      <span>Perbaikan Dashboard UAS — Sains Data Terapan PENS</span>
+    </div>
+  </footer>
+
+  <!-- Pemanggilan seluruh modul JS terpisah secara berurutan -->
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

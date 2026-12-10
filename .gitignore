@@ -1,0 +1,12 @@
+# Jupyter / Python cache
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

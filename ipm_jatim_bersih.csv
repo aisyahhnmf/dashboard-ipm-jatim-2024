@@ -1,0 +1,39 @@
+Wilayah,Kesehatan,Pendidikan,Ekonomi,Cluster,Jenis,IPM,Kategori,Kelompok
+PACITAN,0.8,0.6,0.66,1,Kabupaten,0.6817,Sedang,Rendah
+PONOROGO,0.81,0.63,0.69,3,Kabupaten,0.7061,Tinggi,Menengah
+TRENGGALEK,0.83,0.59,0.69,3,Kabupaten,0.6965,Sedang,Menengah
+TULUNGAGUNG,0.83,0.65,0.72,3,Kabupaten,0.7296,Tinggi,Menengah
+BLITAR,0.82,0.59,0.72,3,Kabupaten,0.7036,Tinggi,Menengah
+KEDIRI,0.81,0.63,0.73,3,Kabupaten,0.7195,Tinggi,Menengah
+MALANG,0.81,0.61,0.7,3,Kabupaten,0.7019,Tinggi,Menengah
+LUMAJANG,0.77,0.54,0.67,1,Kabupaten,0.6531,Sedang,Rendah
+JEMBER,0.76,0.59,0.68,1,Kabupaten,0.6731,Sedang,Rendah
+BANYUWANGI,0.78,0.59,0.76,3,Kabupaten,0.7046,Tinggi,Menengah
+BONDOWOSO,0.72,0.57,0.72,1,Kabupaten,0.6661,Sedang,Rendah
+ SITUBONDO,0.76,0.58,0.7,1,Kabupaten,0.6757,Sedang,Rendah
+PROBOLINGGO,0.73,0.55,0.73,1,Kabupaten,0.6643,Sedang,Rendah
+PASURUAN,0.77,0.59,0.71,1,Kabupaten,0.6858,Sedang,Rendah
+SIDOARJO,0.83,0.76,0.81,2,Kabupaten,0.7995,Tinggi,Tinggi
+MOJOKERTO,0.81,0.64,0.78,3,Kabupaten,0.7395,Tinggi,Menengah
+JOMBANG,0.81,0.65,0.74,3,Kabupaten,0.7304,Tinggi,Menengah
+NGANJUK,0.79,0.61,0.76,3,Kabupaten,0.7155,Tinggi,Menengah
+MADIUN,0.79,0.63,0.75,3,Kabupaten,0.72,Tinggi,Menengah
+MAGETAN,0.81,0.66,0.75,3,Kabupaten,0.7374,Tinggi,Menengah
+NGAWI,0.8,0.59,0.74,3,Kabupaten,0.7042,Tinggi,Menengah
+BOJONEGORO,0.79,0.59,0.71,3,Kabupaten,0.6917,Sedang,Menengah
+TUBAN,0.79,0.57,0.71,1,Kabupaten,0.6838,Sedang,Rendah
+LAMONGAN,0.81,0.64,0.74,3,Kabupaten,0.7266,Tinggi,Menengah
+GRESIK,0.81,0.69,0.79,2,Kabupaten,0.7615,Tinggi,Tinggi
+BANGKALAN,0.77,0.52,0.66,1,Kabupaten,0.6417,Sedang,Rendah
+SAMPANG,0.74,0.51,0.66,1,Kabupaten,0.6292,Sedang,Rendah
+PAMEKASAN,0.73,0.6,0.66,1,Kabupaten,0.6612,Sedang,Rendah
+SUMENEP,0.79,0.56,0.67,1,Kabupaten,0.6668,Sedang,Rendah
+KOTA KEDIRI,0.83,0.75,0.76,2,Kota,0.7792,Tinggi,Tinggi
+KOTA BLITAR,0.83,0.73,0.8,2,Kota,0.7855,Tinggi,Tinggi
+KOTA MALANG,0.82,0.77,0.86,2,Kota,0.8158,Sangat Tinggi,Tinggi
+KOTA PROBOLINGGO,0.77,0.67,0.76,3,Kota,0.7319,Tinggi,Menengah
+KOTA PASURUAN,0.79,0.68,0.79,2,Kota,0.7515,Tinggi,Tinggi
+KOTA MOJOKERTO,0.82,0.73,0.79,2,Kota,0.7791,Tinggi,Tinggi
+KOTA MADIUN,0.81,0.77,0.85,2,Kota,0.8093,Sangat Tinggi,Tinggi
+KOTA SURABAYA,0.83,0.76,0.88,2,Kota,0.8218,Sangat Tinggi,Tinggi
+KOTA BATU,0.81,0.69,0.78,2,Kota,0.7582,Tinggi,Tinggi
