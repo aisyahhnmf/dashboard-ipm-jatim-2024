@@ -15,24 +15,31 @@ function getFilteredData() {
 }
 
 function updateKPIs(data) {
-  if (!data.length) return;
-  const sorted = [...data].sort((a, b) => b.IPM - a.IPM);
-  const mean = data.reduce((sum, d) => sum + d.IPM, 0) / data.length;
-  const maxItem = sorted[0];
-  const minItem = sorted[sorted.length - 1];
-  const gap = maxItem.IPM - minItem.IPM;
-
   const setText = (id, val) => {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
   };
+  const f3 = x => x.toFixed(3).replace(".", ",");
 
-  setText("kpiMean", mean.toFixed(3).replace(".", ","));
-  setText("kpiMax", maxItem.IPM.toFixed(3).replace(".", ","));
+  if (!data.length) {
+    ["kpiMean", "kpiMax", "kpiMin", "kpiGap"].forEach(id => setText(id, "–"));
+    setText("kpiMaxName", "");
+    setText("kpiMinName", "");
+    setText("kpiCount", "Tidak ada wilayah pada kombinasi filter ini");
+    return;
+  }
+
+  const sorted = [...data].sort((a, b) => b.IPM - a.IPM);
+  const mean = data.reduce((s, d) => s + Math.cbrt(d.Kesehatan * d.Pendidikan * d.Ekonomi), 0) / data.length;
+  const maxItem = sorted[0];
+  const minItem = sorted[sorted.length - 1];
+
+  setText("kpiMean", f3(mean));
+  setText("kpiMax", f3(maxItem.IPM));
   setText("kpiMaxName", `${maxItem.Wilayah} (${maxItem.Kategori})`);
-  setText("kpiMin", minItem.IPM.toFixed(3).replace(".", ","));
+  setText("kpiMin", f3(minItem.IPM));
   setText("kpiMinName", `${minItem.Wilayah} (${minItem.Kategori})`);
-  setText("kpiGap", gap.toFixed(3).replace(".", ","));
+  setText("kpiGap", f3(maxItem.IPM - minItem.IPM));
   setText("kpiCount", `Menampilkan ${data.length} dari 38 Wilayah`);
 }
 
